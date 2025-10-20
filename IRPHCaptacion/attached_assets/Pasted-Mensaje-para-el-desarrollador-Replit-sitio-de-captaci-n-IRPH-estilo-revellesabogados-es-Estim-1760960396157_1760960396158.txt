@@ -1,0 +1,218 @@
+Mensaje para el desarrollador (Replit) — sitio de captación IRPH (estilo revellesabogados.es)
+
+Estimado/a,
+
+Adjunto instrucciones detalladas para la creación de una landing de captación de clientes IRPH y la integración SEO/UX necesaria. El estilo y tono deben respetar la estética seria, sobria y profesional de https://revellesabogados.es/
+: tipografía sobria, amplitud de espacios, paleta neutra con el dorado del logo como acento, navegación discreta y foco absoluto en conversión.
+
+Contacto y assets a mantener (OBLIGATORIO)
+
+Por favor mantener visible en todas las páginas (header/footer) los datos exactos:
+
+Nombre despacho: Rafael Revelles Abogados
+Dirección: Acera del Darro, 72, 3º Izq — 18005 Granada
+Teléfono: +34 958 52 20 02
+Email: administracion@revellesabogados.es
+
+Logo (adjunto): Logo-Rafa-Revelles.jpg — usar para header y versión cuadrada para favicon.
+Favicon: generar a partir del logo en 32×32, 16×16 (ico + png) y añadir manifest.json para PWA icons.
+
+Objetivo principal
+
+Convertir tráfico (orgánico y pagado) en leads cualificados para reclamaciones por IRPH: valoración gratuita + subida de escritura + llamada de pre-evaluación.
+
+Entregables (prioridad y especificaciones)
+Prioridad Alta (entregar primero)
+
+Landing IRPH en /irph-hipoteca — HTML/CSS/JS (responsive).
+
+Hero visible al cargar (sin scroll) con CTA principal.
+
+Formulario de contacto corto + opción de subir escritura (PDF/JPG).
+
+Sección FAQ con marcado FAQPage (JSON-LD).
+
+Testimonios/Trust signals (sello colegio, reseñas anónimas, casos).
+
+Footer con dirección y botón click-to-call / WhatsApp.
+
+Implementación SEO técnica mínima
+
+Meta title/meta description (ver ejemplos abajo).
+
+Canonical, hreflang (si aplica) y sitemap.xml actualizado.
+
+Robots.txt correcto.
+
+HTTPS forzado, compresión gzip/brotli, cache headers.
+
+Imágenes optimizadas (WebP) + loading="lazy" excepto hero.
+
+Analytics & Tagging
+
+Google Tag Manager + GA4.
+
+Conversion events: formulario enviado, archivo subido, click-to-call, descarga PDF.
+
+UTM tracking compatible (ej.: ?utm_source=google&utm_medium=cpc&utm_campaign=irph_oct25).
+
+Prioridad Media
+
+JSON-LD: LegalService / LocalBusiness con datos del despacho. (Snippet abajo)
+
+Formulario: validación server-side + mail to administracion@revellesabogados.es
+ + copia al CRM.
+
+Speed: landing < 1.5s (móvil) objetivo; usar CDN en Replit o Cloudflare.
+
+Prioridad Baja (puede entregarse después)
+
+Páginas satélite: /irph/como-reclamar, /irph/prescripcion, /irph/calculadora (gated).
+
+Blog + plantillas para noticias del Supremo (post listo para publicar).
+
+Implementación de calculadora IRPH (JS) que pida email para ver desglose completo.
+
+Estructura de la landing (orden de contenidos)
+
+Header: logo, tel. click-to-call, botón "Consulta gratuita".
+
+Hero: H1 + CTA principal + formulario breve (nombre, teléfono, email, adjuntar escritura opcional).
+
+Beneficios rápidos (bullets): devolución estimada, sustitución por euríbor, consulta en 48h.
+
+Sección “¿Por qué reclamar?” — lenguaje jurídico claro y accesible.
+
+Calculadora (preview) — captura email para ver detalle.
+
+FAQ (marcado FAQPage).
+
+Testimonios + casos (anonimizados).
+
+Footer con dirección, horarios, enlace a políticas y aviso RGPD.
+
+Copy listo para pegar (hero, meta, CTA, disclaimer)
+
+H1 (hero):
+¿Tu hipoteca está referenciada al IRPH?
+
+Subtítulo:
+Podrías reclamar cantidades pagadas de más. Consulta inicial GRATUITA y sin compromiso — revisión en 48 h.
+
+CTA (botón principal):
+Revisar mi hipoteca gratis
+
+Bullets bajo CTA:
+✔ Comprobamos tu escritura — ✔ Calculamos devolución estimada — ✔ Sin coste si no procede
+
+Meta title (ejemplo):
+Reclamar IRPH — Consulta gratuita | Rafael Revelles Abogados (Granada)
+
+Meta description (ejemplo):
+¿Tu hipoteca es IRPH? Revisión gratuita en 48h. Asesoría experta en reclamaciones IRPH en Granada. Cálculo de devolución y demanda judicial si procede.
+
+Aviso legal breve (formulario):
+Al enviar sus datos acepta que Rafael Revelles Abogados trate la información para la valoración de su caso, conforme a la Política de Privacidad. No garantizamos resultados; cada caso es único.
+
+Texto RGPD/consentimiento (checkbox obligatorio):
+He leído y acepto la Política de Privacidad y autorizo el tratamiento de mis datos para la evaluación de mi caso. (Enlace a /privacidad)
+
+JSON-LD (snippet LegalService / LocalBusiness + FAQ ejemplo)
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LegalService",
+  "name": "Rafael Revelles Abogados",
+  "description": "Asesoría especializada en reclamaciones hipotecarias IRPH. Consulta inicial gratuita.",
+  "url": "https://revellesabogados.es/irph-hipoteca",
+  "telephone": "+34958522002",
+  "email": "administracion@revellesabogados.es",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Acera del Darro, 72, 3º Izq",
+    "postalCode": "18005",
+    "addressLocality": "Granada",
+    "addressCountry": "ES"
+  },
+  "areaServed": "ES",
+  "image": "https://revellesabogados.es/path/to/Logo-Rafa-Revelles.jpg",
+  "priceRange": "€€"
+}
+</script>
+
+
+(Añadir aparte un FAQPage JSON-LD con las preguntas clave de la landing — puedo proporcionar 6 FAQs ya formateadas si lo deseas.)
+
+Formularios / subida de escritura
+
+Campos: nombre, teléfono (requerido), email (requerido), año firma hipoteca (opcional), tipo índice (opcional), adjuntar archivo (pdf/jpg/png) max 10MB.
+
+Validación server-side + escaneo básico de malware.
+
+Guardado en carpeta segura (no público), notificación por email con enlace seguro para el equipo.
+
+Checkbox RGPD obligatorio.
+
+SEO y performance técnica (puntos concretos)
+
+Renderizado preferible SSR/ISG (o prerender) en Replit para best-SEO.
+
+Preconnect a Google Fonts si se usan. Minimizar llamadas a terceros.
+
+Meta OG (OpenGraph) y Twitter cards para compartir noticias.
+
+Implementar rel=canonical y breadcrumb schema.
+
+Sitemaps de contenido IRPH y blog separados.
+
+Conversion tracking & campañas (recomendaciones prácticas)
+
+GTM -> eventos: lead_form_submitted, document_uploaded, click_to_call.
+
+Plantilla UTM para Ads: ?utm_source=google&utm_medium=cpc&utm_campaign=irph_granada&utm_term=irph+granada
+
+Landing sin menú de navegación (o con navegación mínima) para campañas pagadas.
+
+Mensajes de CRO y microcopy
+
+Botón de upload: “Adjuntar escritura (opcional, nos ayuda a valorar rápido)”.
+
+Mensaje tras envío: “Gracias. Revisaremos su documentación y contactaremos en <48h laborables>.”
+
+En caso de error upload: explicar tipos aceptados y tamaño máximo.
+
+SEO on-page: keywords principales a usar
+
+reclamar IRPH, hipoteca IRPH reclamar, abogados IRPH Granada, calcular devolución IRPH, demanda IRPH.
+
+Usar estas keywords en Title, H1, primeros 150 palabras, alt text de imágenes y slug /irph-hipoteca.
+
+Política de contenido sobre la noticia del Supremo
+
+Hablar de la situación con lenguaje objetivo (ej.: “Pendiente de resolución por el Tribunal Supremo — consulte la fecha y la sentencia”). No ofrecer promesas.
+
+Preparar 2 plantillas de comunicado (si falla a favor / en contra) para publicar en caliente.
+
+Archivos y rutas (para facilitar integración en Replit)
+
+/public/assets/logo/Logo-Rafa-Revelles.jpg (header)
+
+/public/assets/favicon/favicon-32.png, favicon.ico
+
+Landing: /pages/irph-hipoteca.html (o route equivalente)
+
+JSON-LD: inyectar en <head> de la landing.
+
+Form handler: /api/lead/irph (POST) — respuesta JSON { success: true, leadId: "..." }
+
+Priorización para el primer día (qué montar inmediatamente)
+
+/irph-hipoteca HTML estático con hero, formulario (funcional) y FAQ.
+
+Meta tags y JSON-LD LegalService.
+
+GTM + GA4 base.
+
+Favicon y logo en header/footer.
+
+Verificación de velocidad y lista de acciones de optimización (imágenes, TTFB, CDN).
